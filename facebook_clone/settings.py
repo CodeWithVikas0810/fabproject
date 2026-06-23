@@ -128,4 +128,5 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 
-AUTH_USER_MODEL = "accounts.User"  # Means dont use build in user use my user model else it will use django.contrib.auth.models.User
+AUTH_USER_MODEL = "accounts.User"
+LOGIN_URL = "accounts:login"

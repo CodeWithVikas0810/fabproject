@@ -1,5 +1,5 @@
 from django.contrib import messages
-from django.contrib.auth import login
+from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
 from django.shortcuts import render, redirect
@@ -67,4 +67,5 @@ def profile_view(request):
 
 def logout_view(request):
     """Creating the logout page"""
-    return render(request, "accounts/logout.html")
+    logout(request)
+    return redirect("accounts:login")
