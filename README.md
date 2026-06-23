@@ -1,0 +1,23 @@
+# Facebook Clone
+
+## Tech Stack
+
+- Django
+- PostgreSQL
+- HTML/CSS
+- Render
+
+## Documentation
+
+- docs/user_personas.md
+- docs/user_stories.md
+- docs/er_diagram.md
+
+## Live Demo
+
+Render Link:
+https://facebook-clone-app-33lp.onrender.com/
+
+## Features 
+
+- Authentication
