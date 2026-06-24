@@ -44,7 +44,7 @@ def login_view(request):
                 login(
                     request, user
                 )  
-                return redirect("accounts:profile")
+                return redirect("profiles:profile")
 
             messages.error(request, "Invalid username or password")
             return redirect("accounts:login")
@@ -58,13 +58,7 @@ def login_view(request):
         {"form": form},
     )
 
-
 @login_required
-def profile_view(request):
-    """Redirect to profile view dummy till now"""
-    return HttpResponse(f"Welcome {request.user.username}")
-
-
 def logout_view(request):
     """Creating the logout page"""
     logout(request)
