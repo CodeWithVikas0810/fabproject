@@ -1,0 +1,12 @@
+from . import views
+from django.urls import path
+
+app_name = "posts"
+
+
+urlpatterns = [
+    path("", views.feed, name="feed"),
+    path("createpost/", views.create_post, name="createpost"),
+    path("edit/<int:id>/", views.edit_post, name="edit_post"),
+    path("delete/<int:post_id>/", views.delete_post, name="delete_post"),
+]

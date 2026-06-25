@@ -1,19 +1,11 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
+{% block content %}
+<h1>Profile Page</h1>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile Page</title>
-</head>
+{{profile}}
+{{ profile.bio }}
+{% if profile.profile_picture %}
+<img src="{{ profile.profile_picture.url }}">
+{% endif %}
 
-<body>
-    <h1>Profile Page</h1>
-
-    {{ profile }}
-    {% if profile.profile_picture %}
-    <img src="{{ profile.profile_picture.url }}">
-    {% endif %}
-</body>
-
-</html>
+{% endblock %}

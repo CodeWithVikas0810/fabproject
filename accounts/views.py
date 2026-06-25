@@ -16,11 +16,11 @@ def signup_view(request):
     if request.method == "POST":
         form = SignupForm(request.POST)
 
-        if (
-            form.is_valid()
-        ):  
-
+        if form.is_valid():
             UserService.create_user(form)
+
+            messages.success(request, "Account Created Successfully")
+
             return redirect("accounts:login")
     else:
         form = SignupForm()
@@ -41,13 +41,12 @@ def login_view(request):
             )
 
             if user:
-                login(
-                    request, user
-                )  
+                login(request, user)
+                messages.success(request, "Welcome back!")
                 return redirect("profiles:profile")
 
             messages.error(request, "Invalid username or password")
-            return redirect("accounts:login")
+            
 
     else:
         form = LoginForm()
@@ -57,6 +56,7 @@ def login_view(request):
         "accounts/login.html",
         {"form": form},
     )
+
 
 @login_required
 def logout_view(request):

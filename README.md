@@ -18,6 +18,14 @@
 Render Link:
 https://facebook-clone-app-33lp.onrender.com/
 
-## Features 
+## Features  
 
 - Authentication
+- User Profile
+- Profile Picture
+- Cover Picture
+- Create Post
+- Read Post
+- Delete Post
+- Update Post
+- Feed

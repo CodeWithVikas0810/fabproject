@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Facebook Clone</title>
+</head>
+
+<body>
+
+    <nav>
+        <a href="/">Home</a>
+
+        {% if user.is_authenticated %}
+        <a href="{% url 'profiles:profile' %}">
+            Profile
+        </a>
+
+        <a href="{% url 'accounts:logout' %}">
+            Logout
+        </a>
+
+        {% else %}
+        <a href="{% url 'accounts:login' %}">
+            Login
+        </a>
+
+        <a href="{% url 'accounts:signup' %}">
+            Signup
+        </a>
+        {% endif %}
+    </nav>
+
+    <hr>
+
+    {% if messages %}
+    {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %}
+    {% endif %}
+
+    {% block content %}
+    {% endblock %}
+
+</body>
+
+</html>

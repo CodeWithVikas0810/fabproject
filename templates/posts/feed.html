@@ -1,0 +1,47 @@
+{% extends "base.html"  %}
+{% load humanize %}
+
+{% block content %}
+<h2>Create Post</h2>
+<form method="POST" action="{% url 'posts:createpost' %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{form.as_p}}
+    <button type="submit">Post</button>
+</form>
+
+<hr>
+<h2>Feed</h2>
+{% for post in posts %}
+
+<div>
+    <strong>
+        {{post.user.username}}
+    </strong>
+    <p>
+        {{post.content}}
+    </p>
+    {% if post.post_picture %}
+    <img src="{{post.post_picture.url}}" alt="Post Image" width="400px">
+    {% endif %}
+    <small>
+        {{post.created_at|naturaltime}}
+
+        <!-- {% if post.updated_at != post.created_at %}
+        (edited)
+        {% endif %} -->
+    </small>
+    {% if post.user == request.user %}
+    <p><a href="{% url 'posts:edit_post' post.id %}">Edit</a></p>
+    |
+    <a href="{% url 'posts:delete_post' post.id %}">Delete</a>
+
+    {% endif %}
+</div>
+<hr>
+
+{% empty %}
+
+<p>No post yet.</p>
+
+{% endfor %}
+{% endblock %}
