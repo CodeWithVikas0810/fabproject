@@ -27,8 +27,7 @@ def signup_view(request):
 
     return render(request, "accounts/signup.html", {"form": form})
 
-
-# def login_view(request):
+    # def login_view(request):
     """Creating login page"""
 
     if request.method == "POST":
@@ -46,7 +45,6 @@ def signup_view(request):
                 return redirect("profiles:profile")
 
             messages.error(request, "Invalid username or password")
-            
 
     else:
         form = LoginForm()
@@ -56,6 +54,8 @@ def signup_view(request):
         "accounts/login.html",
         {"form": form},
     )
+
+
 def login_view(request):
     if request.method == "POST":
         print("Reached login POST")
@@ -67,12 +67,24 @@ def login_view(request):
         if form.is_valid():
             print("Form valid")
 
-            user = UserService.authenticate_user(
-                form.cleaned_data["username"],
-                form.cleaned_data["password"],
-            )
+            # user = UserService.authenticate_user(
+            #     form.cleaned_data["username"],
+            #     form.cleaned_data["password"],
+            # )
 
-            print("Authenticated:", user)
+            # print("Authenticated:", user)
+            try:
+                print("Before authenticate")
+                user = UserService.authenticate_user(
+                    form.cleaned_data["password"],
+                    form.cleaned_data["username"],
+                )
+                print("Authenticated:", user)
+            except Exception as e:
+                import traceback
+
+                print(traceback.format_exc())
+                raise
 
             if user:
                 print("Calling login()")
@@ -87,6 +99,7 @@ def login_view(request):
         form = LoginForm()
 
     return render(request, "accounts/login.html", {"form": form})
+
 
 @login_required
 def logout_view(request):
