@@ -2,14 +2,14 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 
 from .models import Post
-from .forms import PostForm
+from .forms import PostForm, CommentForm
 
 # Create your views here.
 
 
 @login_required
 def feed(request):
-
+    """Creating feed that will display to user in home page of our app"""
     posts = Post.objects.select_related("user").order_by("-created_at")
 
     form = PostForm()
@@ -19,8 +19,9 @@ def feed(request):
 
 @login_required
 def create_post(request):
+    """Create a post that will gonna feature in feed"""
     if request.method == "POST":
-        form = PostForm(request.POST,request.FILES)
+        form = PostForm(request.POST, request.FILES)
 
         if form.is_valid():
             post = form.save(commit=False)
@@ -30,11 +31,12 @@ def create_post(request):
 
 
 @login_required
-def edit_post(request, id):
-    post = get_object_or_404(Post, id=id, user=request.user)
+def edit_post(request, post_id):
+    """If you want to add any improvement in your post"""
+    post = get_object_or_404(Post, id=post_id, user=request.user)
 
     if request.method == "POST":
-        form = PostForm(request.POST,request.FILES, instance=post)
+        form = PostForm(request.POST, request.FILES, instance=post)
         if form.is_valid():
             form.save()
             return redirect("posts:feed")
@@ -45,9 +47,37 @@ def edit_post(request, id):
 
 @login_required
 def delete_post(request, post_id):
+    """Delete users own post"""
     post = get_object_or_404(Post, id=post_id, user=request.user)
     if request.method == "POST":
         post.delete()
         return redirect("posts:feed")
     return render(request, "posts/delete_post.html", {"post": post})
 
+
+@login_required
+def like_post(request, post_id):
+    """Action to perform when user likes the post"""
+    post = get_object_or_404(Post, id=post_id)
+
+    if request.method == "POST":
+        if post.liked_by.filter(id=request.user.id).exists():
+            post.liked_by.remove(request.user)
+        else:
+            post.liked_by.add(request.user)
+    return redirect("posts:feed")
+
+
+@login_required
+def comment_post(request, post_id):
+    """Writing comments on a post"""
+    post = get_object_or_404(Post, id=post_id)
+    if request.method == "POST":
+        form = CommentForm(request.POST)
+        if form.is_valid():
+            comment = form.save(commit=False)
+            comment.post = post
+            comment.user = request.user
+            comment.save()
+
+    return redirect("posts:feed")

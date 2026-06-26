@@ -25,10 +25,6 @@
     {% endif %}
     <small>
         {{post.created_at|naturaltime}}
-
-        <!-- {% if post.updated_at != post.created_at %}
-        (edited)
-        {% endif %} -->
     </small>
     {% if post.user == request.user %}
     <p><a href="{% url 'posts:edit_post' post.id %}">Edit</a></p>
@@ -36,6 +32,32 @@
     <a href="{% url 'posts:delete_post' post.id %}">Delete</a>
 
     {% endif %}
+    <br>
+    {{post.liked_by.count}}
+    <form action="{% url 'posts:like' post.id %}" method="POST">
+        {% csrf_token %}
+        <button type="submit">
+            {% if user in post.liked_by.all %}
+            Unlike
+            {% else %}
+            Like
+            {% endif %}
+        </button>
+    </form>
+
+    <form action="{% url 'posts:comment' post.id %}" method="POST">
+        {% csrf_token %}
+        <textarea name="content"></textarea>
+        <button type="submit">Comment</button>
+    </form>
+    {% for comment in post.comments.all %}
+    <p>
+        <strong>{{comment.user.username}}</strong>
+        {{comment.content}}
+    </p>
+    {% empty %}
+    <p>No Comments yet.</p>
+    {% endfor %}
 </div>
 <hr>
 
