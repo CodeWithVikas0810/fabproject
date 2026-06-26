@@ -1,9 +1,8 @@
 from django.contrib import messages
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
-from django.http import HttpResponse
 from django.shortcuts import render, redirect
-import traceback
+
 
 from .forms import SignupForm, LoginForm
 from .services import UserService
@@ -28,7 +27,8 @@ def signup_view(request):
 
     return render(request, "accounts/signup.html", {"form": form})
 
-    # def login_view(request):
+
+def login_view(request):
     """Creating login page"""
 
     if request.method == "POST":
@@ -55,51 +55,6 @@ def signup_view(request):
         "accounts/login.html",
         {"form": form},
     )
-
-
-def login_view(request):
-    if request.method == "POST":
-        print("Reached login POST")
-
-        form = LoginForm(request.POST)
-
-        print("Form created")
-
-        if form.is_valid():
-            print("Form valid")
-
-            # user = UserService.authenticate_user(
-            #     form.cleaned_data["username"],
-            #     form.cleaned_data["password"],
-            # )
-
-            # print("Authenticated:", user)
-            try:
-                print("Before authenticate")
-                user = UserService.authenticate_user(
-                    form.cleaned_data["password"],
-                    form.cleaned_data["username"],
-                )
-                print("Authenticated:", user)
-            except Exception as e:
-                import traceback
-
-                print(traceback.format_exc())
-                raise
-
-            if user:
-                print("Calling login()")
-                login(request, user)
-                print("Login successful")
-
-                return redirect("profiles:profile")
-
-            print("Authentication failed")
-
-    else:
-        form = LoginForm()
-
-    return render(request, "accounts/login.html", {"form": form})
 
 
 @login_required
