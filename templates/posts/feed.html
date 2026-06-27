@@ -49,17 +49,18 @@
             {{ post.content }}
         </p>
 
-      
+
         {% if post.post_picture %}
-        <img src="{{ post.post_picture.url }}" class="rounded-lg w-full max-h-[500px] object-cover">
+        <img src="{{ post.post_picture.url }}" class="rounded-lg w-full max-h-[500px] object-contain bg-gray-100"
+            alt="Post image">
         {% endif %}
 
-       
+
         <small class="text-gray-500">
             {{ post.created_at|naturaltime }}
         </small>
 
-      
+
         <div class="flex items-center space-x-3">
 
             <form action="{% url 'posts:like' post.id %}" method="POST">
@@ -79,7 +80,7 @@
 
         </div>
 
-      
+
         <form action="{% url 'posts:comment' post.id %}" method="POST" class="flex space-x-2">
             {% csrf_token %}
 

@@ -31,6 +31,9 @@ def signup_view(request):
 def login_view(request):
     """Creating login page"""
 
+    if request.user.is_authenticated:
+        return redirect("profiles:profile")
+
     if request.method == "POST":
         form = LoginForm(request.POST)
 
