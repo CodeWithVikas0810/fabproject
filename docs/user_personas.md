@@ -11,6 +11,8 @@
 ### Goals
 
 * Share technical knowledge and updates.
+* Build a professional online presence.
+* Network for career opportunities.
 * Follow other developers and stay updated with their posts.
 * Participate in discussions through comments and replies.
 
@@ -36,17 +38,18 @@
 
 ### Goals
 
-* Stay connected with classmates and friends.
-* Share personal updates, photos.
+* Build connections with students and mentors.
+* Stay updated with industry trends and ideas.
 * Engage with friends through likes and comments.
 
 ### Needs
 
 * Easy-to-use social networking features.
-* Ability to follow friends and view their updates.
-* Threaded conversations under posts.
+* Ability to follow people of interest.
+* Easy discovery of useful creators.
 
 ### Pain Points
 
-* Missing important updates from friends.
+* Irrelevant or low-quality content.
+* Hard to find useful posts quickly.
 * Finding conversations scattered across different platforms.
