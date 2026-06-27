@@ -10,7 +10,7 @@ from .forms import PostForm, CommentForm
 @login_required
 def feed(request):
     """Creating feed that will display to user in home page of our app"""
-    posts = Post.objects.select_related("user").order_by("-created_at")
+    posts = Post.objects.select_related('user').prefetch_related('comments', 'liked_by')
 
     form = PostForm()
 
