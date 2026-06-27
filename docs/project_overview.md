@@ -22,8 +22,8 @@ The goal is to understand database relationships, Django ORM, authentication, CR
 
 ## Frontend
 
-* HTML
-* CSS
+* HTML5
+* Tailwind CSS
 * Django Templates
 * JavaScript
 
@@ -204,3 +204,13 @@ This project is designed to practice:
 * PostgreSQL Integration
 
 ---
+
+# Future Improvements
+
+* Real-time chat
+* Infinite scrolling
+* REST API
+* Docker support
+* CI/CD
+* Cloud storage for media
+* Redis caching
