@@ -1,31 +1,30 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 
 from .forms import EditProfileForm
+from .models import Profile
 
 
-# Create your views here.
 @login_required
 def profile(request):
-    """User Profile"""
-    profile = request.user.profile
+    profile = get_object_or_404(Profile, user=request.user)
     return render(request, "profiles/profile.html", {"profile": profile})
 
 
 @login_required
 def edit(request):
-    """User can edit profile by using this function"""
+    profile = get_object_or_404(Profile, user=request.user)
 
-    profile = request.user.profile
     if request.method == "POST":
         form = EditProfileForm(request.POST, request.FILES, instance=profile)
 
         if form.is_valid():
-
             form.save()
             messages.success(request, "Profile updated successfully!")
             return redirect("profiles:profile")
+        else:
+            messages.error(request, "Please fix the errors below.")
 
     else:
         form = EditProfileForm(instance=profile)
