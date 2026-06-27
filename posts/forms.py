@@ -18,12 +18,17 @@ class PostForm(forms.ModelForm):
         }
 
     def clean(self):
-        """Validate that post has either content or image"""
         cleaned_data = super().clean()
-        content = cleaned_data.get("content", "").strip()
+
+        content = cleaned_data.get("content")
         image = cleaned_data.get("post_picture")
+
+        if content:
+            content = content.strip()
+
         if not content and not image:
-            raise forms.ValidationError("Add text or an image.")
+                raise forms.ValidationError("Add text or an image.")
+
         return cleaned_data
 
 
