@@ -3,13 +3,14 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 
 from .forms import EditProfileForm
+from .models import Profile
 
 
 # Create your views here.
 @login_required
 def profile(request):
     """User Profile"""
-    profile = request.user.profile
+    profile, _ = Profile.objects.get_or_create(user=request.user)
     return render(request, "profiles/profile.html", {"profile": profile})
 
 
@@ -17,7 +18,7 @@ def profile(request):
 def edit(request):
     """User can edit profile by using this function"""
 
-    profile = request.user.profile
+    profile, _ = Profile.objects.get_or_create(user=request.user)
     if request.method == "POST":
         form = EditProfileForm(request.POST, request.FILES, instance=profile)
 
