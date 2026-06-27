@@ -1,69 +1,119 @@
-{% extends "base.html"  %}
+{% extends "base.html" %}
 {% load humanize %}
 
 {% block content %}
-<h2>Create Post</h2>
-<form method="POST" action="{% url 'posts:createpost' %}" enctype="multipart/form-data">
-    {% csrf_token %}
-    {{form.as_p}}
-    <button type="submit">Post</button>
-</form>
 
-<hr>
-<h2>Feed</h2>
-{% for post in posts %}
+<div class="max-w-2xl mx-auto space-y-6">
 
-<div>
-    <strong>
-        {{post.user.username}}
-    </strong>
-    <p>
-        {{post.content}}
-    </p>
-    {% if post.post_picture %}
-    <img src="{{post.post_picture.url}}" alt="Post Image" width="400px">
-    {% endif %}
-    <small>
-        {{post.created_at|naturaltime}}
-    </small>
-    {% if post.user == request.user %}
-    <p><a href="{% url 'posts:edit_post' post.id %}">Edit</a></p>
-    |
-    <a href="{% url 'posts:delete_post' post.id %}">Delete</a>
 
-    {% endif %}
-    <br>
-    {{post.liked_by.count}}
-    <form action="{% url 'posts:like' post.id %}" method="POST">
-        {% csrf_token %}
-        <button type="submit">
-            {% if user in post.liked_by.all %}
-            Unlike
-            {% else %}
-            Like
+    <div class="bg-white shadow-md rounded-lg p-4">
+
+        <form method="POST" action="{% url 'posts:createpost' %}" enctype="multipart/form-data" class="space-y-3">
+            {% csrf_token %}
+
+            <textarea name="content" placeholder="What's on your mind?"
+                class="w-full border border-gray-300 rounded-lg p-3 focus:ring-2 focus:ring-blue-500 focus:outline-none"></textarea>
+
+            <input type="file" name="post_picture" class="w-full text-sm">
+
+            <button type="submit"
+                class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg font-semibold transition">
+                Post
+            </button>
+        </form>
+
+    </div>
+
+
+    {% for post in posts %}
+
+    <div class="bg-white shadow-md rounded-lg p-5 space-y-3">
+
+
+        <div class="flex items-center justify-between">
+
+            <div class="font-semibold text-gray-800">
+                {{ post.user.username }}
+            </div>
+
+            {% if post.user == request.user %}
+            <div class="text-sm space-x-3">
+                <a href="{% url 'posts:edit_post' post.id %}" class="text-blue-600 hover:underline">Edit</a>
+                <a href="{% url 'posts:delete_post' post.id %}" class="text-red-600 hover:underline">Delete</a>
+            </div>
             {% endif %}
-        </button>
-    </form>
 
-    <form action="{% url 'posts:comment' post.id %}" method="POST">
-        {% csrf_token %}
-        <textarea name="content"></textarea>
-        <button type="submit">Comment</button>
-    </form>
-    {% for comment in post.comments.all %}
-    <p>
-        <strong>{{comment.user.username}}</strong>
-        {{comment.content}}
-    </p>
+        </div>
+
+        <p class="text-gray-700">
+            {{ post.content }}
+        </p>
+
+      
+        {% if post.post_picture %}
+        <img src="{{ post.post_picture.url }}" class="rounded-lg w-full max-h-[500px] object-cover">
+        {% endif %}
+
+       
+        <small class="text-gray-500">
+            {{ post.created_at|naturaltime }}
+        </small>
+
+      
+        <div class="flex items-center space-x-3">
+
+            <form action="{% url 'posts:like' post.id %}" method="POST">
+                {% csrf_token %}
+                <button type="submit" class="text-blue-600 hover:underline font-medium">
+                    {% if user in post.liked_by.all %}
+                    Unlike
+                    {% else %}
+                    Like
+                    {% endif %}
+                </button>
+            </form>
+
+            <span class="text-gray-600 text-sm">
+                {{ post.liked_by.count }} likes
+            </span>
+
+        </div>
+
+      
+        <form action="{% url 'posts:comment' post.id %}" method="POST" class="flex space-x-2">
+            {% csrf_token %}
+
+            <input type="text" name="content" placeholder="Write a comment..."
+                class="flex-1 border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+
+            <button type="submit" class="bg-gray-200 hover:bg-gray-300 px-4 rounded-lg">
+                Post
+            </button>
+
+        </form>
+
+
+        <div class="space-y-2 pt-2">
+
+            {% for comment in post.comments.all %}
+            <div class="text-sm bg-gray-100 p-2 rounded-lg">
+                <strong>{{ comment.user.username }}</strong>
+                <span class="text-gray-700">{{ comment.content }}</span>
+            </div>
+            {% empty %}
+            <p class="text-gray-400 text-sm">No comments yet.</p>
+            {% endfor %}
+
+        </div>
+
+    </div>
+
     {% empty %}
-    <p>No Comments yet.</p>
+
+    <p class="text-center text-gray-500">No posts yet.</p>
+
     {% endfor %}
+
 </div>
-<hr>
 
-{% empty %}
-
-<p>No post yet.</p>
-
-{% endfor %}
 {% endblock %}

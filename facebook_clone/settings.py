@@ -41,7 +41,9 @@ INSTALLED_APPS = [
     "accounts",
     "profiles.apps.ProfilesConfig",
     "posts",
-    "django.contrib.humanize"
+    "django.contrib.humanize",
+    "tailwind",
+    "theme"
 ]
 
 MIDDLEWARE = [
@@ -133,3 +135,5 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 AUTH_USER_MODEL = "accounts.User"
 LOGIN_URL = "accounts:login"
+
+TAILWIND_APP_NAME = "theme"
