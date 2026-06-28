@@ -9,7 +9,7 @@ class PostForm(forms.ModelForm):
         """Configuration for the post"""
 
         model = Post
-        fields = ["content", "post_picture"]
+        fields = ("content", "post_picture")
 
         widgets = {
             "content": forms.Textarea(
@@ -27,7 +27,7 @@ class PostForm(forms.ModelForm):
             content = content.strip()
 
         if not content and not image:
-                raise forms.ValidationError("Add text or an image.")
+            raise forms.ValidationError("Add text or an image.")
 
         return cleaned_data
 
@@ -39,8 +39,8 @@ class CommentForm(forms.ModelForm):
         """Configuration for the comments"""
 
         model = Comment
-        fields = ["content"]
+        fields = ("content",)
 
         widgets = {
-            "content": forms.Textarea(attrs={"placeholder": "Write a comment! "})
+            "content": forms.TextInput(attrs={"placeholder": "Write a comment..."})
         }

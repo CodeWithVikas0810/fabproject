@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 
-from .models import Post
+from .models import Post, Comment
 from .forms import PostForm, CommentForm
 
 # Create your views here.
@@ -12,7 +12,12 @@ def feed(request):
     """Creating feed that will display to user in home page of our app"""
     posts = (
         Post.objects.select_related("user")
-        .prefetch_related("comments", "liked_by")
+        .prefetch_related(
+            "liked_by",
+            "comments__user",
+            "comments__replies",
+            "comments__replies__user",
+        )
         .order_by("-created_at")
     )
 
@@ -74,14 +79,26 @@ def like_post(request, post_id):
 
 @login_required
 def comment_post(request, post_id):
-    """Writing comments on a post"""
+    """Comment on post """
     post = get_object_or_404(Post, id=post_id)
+
     if request.method == "POST":
         form = CommentForm(request.POST)
+
         if form.is_valid():
             comment = form.save(commit=False)
             comment.post = post
             comment.user = request.user
+
+            parent_id = request.POST.get("parent_id")
+
+            if parent_id:
+                comment.parent = get_object_or_404(
+                    Comment,
+                    id=parent_id,
+                    post=post,
+                )
+
             comment.save()
 
     return redirect("posts:feed")
