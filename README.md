@@ -24,8 +24,11 @@ https://facebook-clone-app-33lp.onrender.com/
 - User Profile
 - Profile Picture
 - Cover Picture
+- Edit Profile
 - Create Post
 - Read Post
 - Delete Post
 - Update Post
 - Feed
+- Like and Comment on Post
+# fabproject
